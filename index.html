@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangaManhwa Hub - Read Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #8B0000;
+            padding: 15px 0;
+            border-bottom: 3px solid #FF0000;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo span {
+            color: #FFD700;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: #FFD700;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .search-bar {
+            display: flex;
+            margin: 20px 0;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background-color: #2a2a2a;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .search-bar button {
+            padding: 12px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #A52A2A;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sidebar h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #8B0000;
+        }
+        
+        .categories {
+            list-style: none;
+        }
+        
+        .categories li {
+            margin-bottom: 10px;
+        }
+        
+        .categories a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .categories a:hover {
+            color: #FFD700;
+            background-color: rgba(139, 0, 0, 0.2);
+        }
+        
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .manga-card {
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .manga-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(139, 0, 0, 0.4);
+        }
+        
+        .manga-cover {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 2px solid #8B0000;
+        }
+        
+        .manga-info {
+            padding: 15px;
+        }
+        
+        .manga-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #FFFFFF;
+            font-size: 16px;
+            line-height: 1.3;
+        }
+        
+        .manga-chapter {
+            color: #FFD700;
+            font-size: 14px;
+        }
+        
+        .chat-section {
+            margin-top: 30px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chat-section h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #8B0000;
+        }
+        
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #333;
+        }
+        
+        .user-message {
+            background-color: #8B0000;
+            margin-left: 20%;
+        }
+        
+        .bot-message {
+            background-color: #2a2a2a;
+            margin-right: 20%;
+        }
+        
+        .message-sender {
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background-color: #1a1a1a;
+            color: white;
+        }
+        
+        .chat-input button {
+            padding: 12px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .chat-input button:hover {
+            background-color: #A52A2A;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #1a1a1a;
+            border-top: 1px solid #8B0000;
+            color: #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .manga-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Manga<span>Hub</span></div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Manga</a></li>
+                    <li><a href="#">Manhwa</a></li>
+                    <li><a href="#">New Releases</a></li>
+                    <li><a href="#">Popular</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+            <div class="content">
+                <h2 style="color: #FFD700; margin-bottom: 20px;">Popular Manga & Manhwa</h2>
+                
+                <div class="manga-grid">
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=Solo+Leveling" alt="Solo Leveling" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">Solo Leveling</div>
+                            <div class="manga-chapter">Chapter 145</div>
+                        </div>
+                    </div>
+                    
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=One+Piece" alt="One Piece" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">One Piece</div>
+                            <div class="manga-chapter">Chapter 1025</div>
+                        </div>
+                    </div>
+                    
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=Tower+of+God" alt="Tower of God" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">Tower of God</div>
+                            <div class="manga-chapter">S3 Chapter 125</div>
+                        </div>
+                    </div>
+                    
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=Naruto" alt="Naruto" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">Naruto</div>
+                            <div class="manga-chapter">Gaiden Chapter 5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=Attack+on+Titan" alt="Attack on Titan" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">Attack on Titan</div>
+                            <div class="manga-chapter">Chapter 139</div>
+                        </div>
+                    </div>
+                    
+                    <div class="manga-card">
+                        <img src="https://via.placeholder.com/180x250/8B0000/FFFFFF?text=Bleach" alt="Bleach" class="manga-cover">
+                        <div class="manga-info">
+                            <div class="manga-title">Bleach</div>
+                            <div class="manga-chapter">Chapter 686</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-section">
+                    <h2>Manga Discussion</h2>
+                    <div class="chat-messages">
+                        <div class="message user-message">
+                            <div class="message-sender">User123</div>
+                            <div>Has anyone read the latest chapter of Solo Leveling? The art is amazing!</div>
+                        </div>
+                        <div class="message bot-message">
+                            <div class="message-sender">MangaBot</div>
+                            <div>Yes! The artist really outdid themselves this time. What did you think of the fight scene?</div>
+                        </div>
+                        <div class="message user-message">
+                            <div class="message-sender">ReaderPro</div>
+                            <div>I'm looking for recommendations similar to Tower of God. Any suggestions?</div>
+                        </div>
+                        <div class="message bot-message">
+                            <div class="message-sender">MangaBot</div>
+                            <div>If you like Tower of God, you might enjoy "The God of High School" or "Hardcore Leveling Warrior".</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your message...">
+                        <button>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MangaHub - Read Manga and Manhwa Online</p>
+            <p>All rights reserved to their respective owners.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple chat functionality
+        document.querySelector('.chat-input button').addEventListener('click', function() {
+            const input = document.querySelector('.chat-input input');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatMessages = document.querySelector('.chat-messages');
+                const newMessage = document.createElement('div');
+                newMessage.className = 'message user-message';
+                newMessage.innerHTML = `
+                    <div class="message-sender">You</div>
+                    <div>${message}</div>
+                `;
+                
+                chatMessages.appendChild(newMessage);
+                input.value = '';
+                
+                // Auto-scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Simulate bot response after a delay
+                setTimeout(function() {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message bot-message';
+                    botMessage.innerHTML = `
+                        <div class="message-sender">MangaBot</div>
+                        <div>Thanks for your message! What's your favorite manga series?</div>
+                    `;
+                    
+                    chatMessages.appendChild(botMessage);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        });
+        
+        // Allow sending message with Enter key
+        document.querySelector('.chat-input input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.chat-input button').click();
+            }
+        });
+        
+        // Add hover effects to manga cards
+        document.querySelectorAll('.manga-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
